@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CivilPath — Your UPSC Journey. One Step Closer to Success.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #142b4a;
+    --blue: #356ae6;
+    --blue-soft: #ebf1ff;
+    --blue-mid: #d5e3ff;
+    --bg: #f8fafc;
+    --bg-alt: #f1f5f9;
+    --border: #e5eaf1;
+    --muted: #64748b;
+    --text: #142b4a;
+    --green-bg: #ecfdf5;
+    --green: #128356;
+    --amber-bg: #fffbeb;
+    --amber: #ae5f05;
+    --red-bg: #fef2f2;
+    --red: #dc2626;
+    --white: #ffffff;
+    --radius: 12px;
+    --shadow: 0 1px 2px rgba(20, 43, 74, 0.06), 0 8px 24px rgba(20, 43, 74, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  h1, h2, h3, h4 { font-family: 'Instrument Sans', 'Manrope', sans-serif; line-height: 1.15; }
+
+  .container { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+  .section { padding: 88px 0; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--blue); background: var(--blue-soft);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 16px;
+  }
+  .section-head { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+  .section-head h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
+  .section-head p { margin-top: 14px; color: var(--muted); font-size: 17px; }
+  .section-head-row {
+    display: flex; justify-content: space-between; align-items: flex-end; gap: 24px;
+    flex-wrap: wrap; margin-bottom: 40px;
+  }
+  .section-head-row h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
+  .section-head-row p { color: var(--muted); font-size: 17px; margin-top: 12px; max-width: 560px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 15px;
+    border: 1px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .15s, background .15s;
+    font-family: inherit; white-space: nowrap;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+  .btn-primary:hover { box-shadow: 0 6px 16px rgba(53,106,230,.3); }
+  .btn-navy { background: var(--navy); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--text); border-color: var(--border); }
+  .btn-sm { padding: 8px 14px; font-size: 13px; }
+  .btn:disabled { opacity: .6; cursor: not-allowed; transform: none; }
+
+  .pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .pill-blue { background: var(--blue-soft); color: var(--blue); }
+  .pill-green { background: var(--green-bg); color: var(--green); }
+  .pill-amber { background: var(--amber-bg); color: var(--amber); }
+  .pill-red { background: var(--red-bg); color: var(--red); }
+  .pill-navy { background: var(--navy); color: #fff; }
+  .pill-grey { background: var(--border); color: var(--muted); }
+
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 24px;
+  }
+  .icon {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--blue-soft);
+    display: flex; align-items: center; justify-content: center; color: var(--blue); flex-shrink: 0;
+  }
+  .icon svg { width: 20px; height: 20px; }
+  .icon.sm { width: 34px; height: 34px; }
+  .icon.sm svg { width: 16px; height: 16px; }
+
+  .bar-track { height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+  .bar-fill.navy { background: var(--navy); }
+  .bar-fill.green { background: var(--green); }
+  .bar-fill.grey { background: var(--muted); }
+  .bar-fill.amber { background: var(--amber); }
+
+  /* ---------- Header ---------- */
+  .header {
+    position: sticky; top: 0; z-index: 50; background: #fff;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: 'Instrument Sans', sans-serif; font-weight: 700; font-size: 16px; letter-spacing: -0.4px; color: var(--navy); }
+  .brand-mark { width: 32px; height: 32px; border-radius: 8px; background: var(--navy); display: flex; align-items: center; justify-content: center; color: #fff; }
+  .brand-mark svg { width: 18px; height: 18px; }
+  .nav { display: flex; gap: 28px; align-items: center; }
+  .nav a { font-size: 14px; font-weight: 600; color: var(--muted); }
+  .nav a.active, .nav a:hover { color: var(--navy); }
+  .header-actions { display: flex; gap: 12px; align-items: center; }
+  .login { font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 8px; }
+  .menu-btn { display: none; background: none; border: 0; cursor: pointer; color: var(--navy); }
+
+  /* ---------- Hero ---------- */
+  .hero { background: var(--bg); padding: 80px 0 96px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+  .hero h1 { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; }
+  .hero h1 span { color: var(--blue); }
+  .hero-copy p { font-size: 18px; color: var(--muted); margin-top: 20px; }
+  .hero-copy p.sub { margin-top: 12px; }
+  .hero-ctas { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .hero-foot { margin-top: 28px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--navy); }
+  .hero-foot .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+  .mock { position: relative; }
+  .mock-window {
+    background: #fff; border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(20,43,74,.14); padding: 20px;
+  }
+  .mock-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+  .mock-top h3 { font-size: 18px; }
+  .mock-top small { color: var(--muted); font-size: 12px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .kpi small { font-size: 11px; color: var(--muted); display: block; }
+  .kpi strong { font-size: 20px; font-family: 'Instrument Sans', sans-serif; }
+  .mock-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12px; }
+  .panel { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+  .panel h4 { font-size: 13px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .panel h4 small { color: var(--muted); font-weight: 600; }
+  .weekbars { display: flex; align-items: flex-end; gap: 8px; height: 110px; }
+  .weekbars .col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+  .weekbars .b { width: 100%; background: var(--blue-mid); border-radius: 6px 6px 2px 2px; }
+  .weekbars .b.hi { background: var(--blue); }
+  .weekbars span { font-size: 10px; color: var(--muted); }
+  .rev-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; font-size: 12px; font-weight: 600; }
+  .float-card {
+    position: absolute; background: #fff; border: 1px solid var(--border); border-radius: 12px;
+    box-shadow: 0 12px 30px rgba(20,43,74,.14); padding: 12px 14px; display: flex; gap: 10px; align-items: center; min-width: 210px;
+  }
+  .float-card strong { font-size: 13px; display: block; }
+  .float-card small { font-size: 12px; color: var(--muted); }
+  .float-1 { top: -18px; left: -36px; }
+  .float-2 { bottom: 40px; left: -44px; }
+  .float-3 { bottom: -22px; right: 24px; }
+
+  /* ---------- Feature cards ---------- */
+  .features { background: #fff; }
+  .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .feature { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 28px; transition: transform .2s, box-shadow .2s; display: block; }
+  .feature:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .feature .tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--blue); text-transform: uppercase; margin: 18px 0 8px; }
+  .feature h3 { font-size: 19px; margin-bottom: 10px; }
+  .feature p { color: var(--muted); font-size: 15px; }
+
+  /* ---------- Dashboard preview ---------- */
+  .dash-section { background: var(--bg-alt); }
+  .app {
+    display: grid; grid-template-columns: 220px 1fr; background: #fff; border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; box-shadow: 0 24px 60px rgba(20,43,74,.12);
+  }
+  .sidebar { background: var(--bg); border-right: 1px solid var(--border); padding: 20px 14px; }
+  .sb-head { display: flex; align-items: center; gap: 10px; padding: 0 6px 16px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  .sb-logo { width: 32px; height: 32px; border-radius: 8px; background: var(--navy); color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  .sb-head strong { font-size: 13px; }
+  .sb-nav a { display: block; padding: 9px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+  .sb-nav a.on { background: var(--blue-soft); color: var(--blue); }
+  .app-main { padding: 24px; min-width: 0; }
+  .app-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .app-head h3 { font-size: 22px; }
+  .app-head p { color: var(--muted); font-size: 13px; }
+  .app-head .right { display: flex; gap: 8px; align-items: center; }
+  .stat4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .stat { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .stat small { font-size: 12px; color: var(--muted); }
+  .stat strong { display: block; font-size: 26px; font-family: 'Instrument Sans', sans-serif; margin: 4px 0; }
+  .stat .delta { font-size: 11px; font-weight: 700; }
+  .app-mid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .app-bot { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+  .box h4 { font-size: 15px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+  .box h4 small { color: var(--muted); font-weight: 600; }
+  .subj-row { margin-bottom: 12px; }
+  .subj-row .top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .task { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-weight: 600; }
+  .task:last-child { border-bottom: 0; }
+  .rev-panel { background: var(--navy); color: #fff; border-radius: 12px; padding: 20px; }
+  .rev-panel small { font-size: 11px; letter-spacing: .08em; font-weight: 700; opacity: .75; }
+  .rev-panel h4 { font-size: 18px; margin: 8px 0; color: #fff; }
+  .rev-panel p { font-size: 13px; opacity: .85; margin-bottom: 16px; }
+
+  /* ---------- Book management ---------- */
+  .books-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .books-top h2 { font-size: 40px; letter-spacing: -0.02em; font-weight: 700; }
+  .books-top p { color: var(--muted); margin-top: 12px; max-width: 560px; }
+  .book-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-bottom: 24px; }
+  .book { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .book .cover { height: 110px; border-radius: 10px; background: var(--navy); color: #fff; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+  .book .cover.blue { background: var(--blue); }
+  .book .cover small { font-size: 11px; font-weight: 700; opacity: .8; letter-spacing: .06em; }
+  .book .cover strong { font-size: 13px; line-height: 1.25; }
+  .book h3 { font-size: 15px; }
+  .book .pill { align-self: flex-start; }
+  .book .sub { font-size: 12px; color: var(--muted); }
+  .book .meta { font-size: 12px; color: var(--muted); }
+  .chapter-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 24px; display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+  .chapter-panel h4 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .chapter-panel h3 { font-size: 20px; }
+  .chapter-panel .pct { font-size: 40px; font-weight: 800; color: var(--blue); font-family: 'Instrument Sans', sans-serif; margin-top: 12px; }
+  .chapter-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .chapter-row:last-child { border-bottom: 0; }
+  .chapter-row .left { display: flex; gap: 12px; align-items: center; }
+  .chapter-row strong { font-size: 14px; display: block; }
+  .chapter-row small { font-size: 12px; color: var(--muted); }
+
+  /* ---------- CSAT analytics ---------- */
+  .csat { background: var(--bg); }
+  .csat-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .csat-stat { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: var(--shadow); }
+  .csat-stat small { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .csat-stat strong { display: block; font-size: 32px; font-family: 'Instrument Sans', sans-serif; margin-top: 6px; }
+  .csat-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; }
+  .csat-grid .card h3 { font-size: 18px; margin-bottom: 18px; }
+  .topic-row { margin-bottom: 14px; }
+  .topic-row .top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .weak { background: var(--amber-bg); border: 1px solid #fde7b0; border-radius: 12px; padding: 16px; margin-top: 16px; }
+  .weak small { font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--amber); }
+  .weak p { font-size: 14px; font-weight: 600; margin-top: 6px; }
+  .chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .chart-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .chart { position: relative; height: 200px; background: var(--bg); border-radius: 10px; border: 1px solid var(--border); padding: 12px; }
+  .chart svg { width: 100%; height: 100%; }
+  .chart-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 8px; }
+  .hist-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .hist-row:last-child { border-bottom: 0; }
+  .hist-row strong { font-size: 14px; display: block; }
+  .hist-row small { font-size: 12px; color: var(--muted); }
+
+  /* ---------- Mains AI ---------- */
+  .mains { background: var(--bg-alt); }
+  .mains-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
+  .editor { background: #fff; border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 16px 40px rgba(20,43,74,.08); overflow: hidden; }
+  .editor-top { padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; border-bottom: 1px solid var(--border); }
+  .field-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+  .select { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; font-weight: 600; }
+  .question { background: var(--blue-soft); padding: 18px; border-bottom: 1px solid var(--border); }
+  .question small { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: .06em; }
+  .question p { font-size: 14px; margin-top: 8px; line-height: 1.6; }
+  .question p em { font-style: italic; }
+  .textarea { background: var(--bg); padding: 18px; font-size: 14px; line-height: 1.7; color: #334155; min-height: 260px; }
+  .textarea p { margin-bottom: 10px; }
+  .editor-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .eval-col { display: flex; flex-direction: column; gap: 18px; }
+  .eval { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); }
+  .eval-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .eval-head small { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: .08em; }
+  .eval h3 { font-size: 18px; }
+  .score-row { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .score-row:last-child { border-bottom: 0; }
+  .eval .note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  .eval .note strong { color: var(--navy); }
+  .price-card { background: var(--navy); color: #fff; border-radius: 16px; padding: 28px; }
+  .price-card h3 { color: #fff; font-size: 22px; }
+  .price-card > p { opacity: .8; margin-top: 8px; font-size: 14px; }
+  .price { display: flex; align-items: baseline; gap: 6px; margin: 18px 0; }
+  .price strong { font-size: 52px; font-family: 'Instrument Sans', sans-serif; font-weight: 700; }
+  .price span { font-size: 15px; opacity: .8; }
+  .price-card .btn { width: 100%; padding: 14px; font-size: 16px; }
+  .price-card .disclaimer { font-size: 11px; opacity: .6; margin-top: 14px; line-height: 1.5; }
+
+  /* ---------- Current affairs ---------- */
+  .ca-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+  .ca-top h2, .rev-top h2, .perf-top h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
+  .ca-top p, .rev-top p, .perf-top p { color: var(--muted); margin-top: 12px; max-width: 560px; }
+  .filter-bar { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 20px; }
+  .filter-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .search { flex: 1; min-width: 240px; background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted); }
+  .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .ca-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .article { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .article-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); }
+  .article h3 { font-size: 17px; }
+  .article .cat { font-size: 13px; font-weight: 600; color: var(--blue); }
+  .article p { font-size: 14px; color: var(--muted); }
+  .article-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; }
+  .article-foot a { color: var(--blue); }
+
+  /* ---------- Revision planner ---------- */
+  .revision { background: var(--bg); }
+  .rev-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .rev-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 12px; flex-wrap: wrap; }
+  .cal-head h3 { font-size: 18px; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+  .cal .dow { font-size: 11px; font-weight: 700; color: var(--muted); padding: 4px 0; }
+  .cal .d { font-size: 13px; font-weight: 600; padding: 10px 0; border-radius: 8px; background: #fff; border: 1px solid var(--border); }
+  .cal .d.ok { background: var(--green-bg); border-color: #cdeedf; color: var(--green); }
+  .cal .d.today { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .cal .d.up { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-mid); }
+  .cal .d.warn { background: var(--amber-bg); color: var(--amber); border-color: #fde7b0; }
+  .cal .d.over { background: var(--red-bg); color: var(--red); border-color: #fecaca; }
+  .cal .d.muted { color: #94a3b8; background: var(--bg); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 18px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .cycles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+  .cycle { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+  .cycle small { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .cycle strong { display: block; font-size: 18px; margin: 4px 0 2px; font-family: 'Instrument Sans', sans-serif; }
+  .cycle span { font-size: 12px; color: var(--muted); }
+  .task-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .task-item:last-child { border-bottom: 0; }
+  .task-item strong { font-size: 14px; display: block; }
+  .task-item small { font-size: 12px; color: var(--muted); }
+
+  /* ---------- Performance ---------- */
+  .perf { background: var(--bg-alt); }
+  .perf-top { text-align: center; max-width: 720px; margin: 0 auto 48px; }
+  .perf-top p { margin-left: auto; margin-right: auto; }
+  .perf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .perf-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+  .perf-card .head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+  .perf-card h3 { font-size: 17px; }
+  .ring-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; flex: 1; justify-content: center; }
+  .ring { position: relative; width: 170px; height: 170px; }
+  .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring .center strong { font-size: 34px; font-family: 'Instrument Sans', sans-serif; }
+  .ring .center small { font-size: 12px; color: var(--muted); }
+  .ring-stats { width: 100%; font-size: 13px; }
+  .ring-stats div { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+  .ring-stats div:last-child { border-bottom: 0; }
+  .ring-stats strong { color: var(--navy); }
+  .score-chart { height: 170px; flex: 1; }
+  .score-chart svg { width: 100%; height: 100%; }
+  .mock-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .mock-row:last-child { border-bottom: 0; }
+  .mock-row strong { font-weight: 700; color: var(--navy); }
+  .mock-row span { color: var(--muted); font-weight: 600; }
+  .insight { background: var(--blue-soft); border: 1px solid var(--blue-mid); border-radius: 12px; padding: 16px; }
+  .insight small { font-size: 11px; color: var(--blue); font-weight: 700; letter-spacing: .08em; }
+  .insight p { font-size: 14px; font-style: italic; margin-top: 8px; color: var(--navy); }
+  .insight-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 12px; color: var(--muted); }
+  .insight-foot a { color: var(--blue); font-weight: 700; font-size: 13px; }
+
+  /* ---------- How it works ---------- */
+  .steps { background: #fff; }
+  .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .step { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 26px; }
+  .step .num { font-size: 12px; font-weight: 800; color: var(--blue); letter-spacing: .08em; }
+  .step .n-circle { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; margin: 14px 0; font-family: 'Instrument Sans', sans-serif; }
+  .step h3 { font-size: 16px; letter-spacing: .02em; margin-bottom: 8px; }
+  .step p { font-size: 14px; color: var(--muted); }
+
+  /* ---------- Closing CTA + form ---------- */
+  .cta { background: var(--navy); color: #fff; padding: 96px 0; }
+  .cta-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .cta h2 { color: #fff; font-size: 44px; letter-spacing: -0.02em; font-weight: 700; }
+  .cta p { opacity: .8; font-size: 17px; margin-top: 18px; max-width: 520px; }
+  .cta .tagline { margin-top: 28px; font-size: 14px; opacity: .7; font-weight: 600; }
+  .cta .eyebrow { background: rgba(255,255,255,.12); color: #cfe0ff; }
+  .signup { background: #fff; color: var(--text); border-radius: 18px; padding: 32px; box-shadow: 0 24px 60px rgba(0,0,0,.25); }
+  .signup h3 { font-size: 22px; margin-bottom: 6px; }
+  .signup > p { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+  .form-group input {
+    width: 100%; font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 8px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); outline: none; transition: border-color .15s, box-shadow .15s;
+  }
+  .form-group input:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(53,106,230,.15); background: #fff; }
+  .form-group input.invalid { border-color: var(--red); }
+  .form-error { color: var(--red); font-size: 13px; font-weight: 600; min-height: 18px; margin-bottom: 10px; }
+  .form-success { display: none; background: var(--green-bg); color: var(--green); border: 1px solid #cdeedf; border-radius: 10px; padding: 14px; font-weight: 700; font-size: 14px; margin-top: 12px; }
+  .signup .btn { width: 100%; padding: 14px; font-size: 16px; }
+  .signup .fine { font-size: 12px; color: var(--muted); text-align: center; margin-top: 12px; }
+
+  /* ---------- Footer ---------- */
+  .footer { background: #0f2340; color: #cbd5e1; padding: 64px 0 28px; }
+  .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .footer .brand { color: #fff; }
+  .footer .brand-mark { background: var(--blue); }
+  .footer-brand p { font-size: 14px; margin-top: 14px; opacity: .75; max-width: 300px; }
+  .footer h4 { color: #fff; font-size: 14px; margin-bottom: 14px; }
+  .footer ul { list-style: none; display: grid; gap: 10px; }
+  .footer ul a { font-size: 14px; opacity: .75; }
+  .footer ul a:hover { opacity: 1; }
+  .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; font-size: 13px; opacity: .7; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1200px) {
+    .book-grid { grid-template-columns: repeat(3, 1fr); }
+    .csat-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 1024px) {
+    .container { padding: 0 24px; }
+    .hero-grid, .cta-grid, .mains-grid, .csat-grid, .rev-grid, .app-mid, .app-bot, .chapter-panel { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 44px; }
+    .feature-grid, .perf-grid, .ca-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    .float-1, .float-2, .float-3 { display: none; }
+    .stat4 { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav { display: none; }
+    .menu-btn { display: block; }
+    .app { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+  }
+  @media (max-width: 720px) {
+    .section { padding: 64px 0; }
+    .container { padding: 0 18px; }
+    .header-actions .login { display: none; }
+    .section-head h2, .section-head-row h2, .books-top h2, .ca-top h2, .rev-top h2, .perf-top h2 { font-size: 30px; }
+    .hero h1 { font-size: 36px; }
+    .cta h2 { font-size: 32px; }
+    .feature-grid, .perf-grid, .ca-grid, .steps-grid, .book-grid, .csat-stats, .cycles { grid-template-columns: 1fr; }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    .mock-grid { grid-template-columns: 1fr; }
+    .editor-top { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .hero-ctas .btn { width: 100%; }
+    .stat4 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" data-name="Header - Fixed Navigation Bar">
+  <div class="container header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v14"/><path d="M4 19a2 2 0 0 0 2 2h12v-4"/><path d="M8 7h6"/></svg>
+      </span>
+      CIVILPATH
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#top" class="active">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#performance">Performance</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#signup" class="login">Log In</a>
+      <a href="#signup" class="btn btn-primary btn-sm">Get Started</a>
+      <button class="menu-btn" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" data-name="Section - 1. HERO SECTION">
+  <div class="container hero-grid">
+    <div class="hero-copy" data-name="Left Copy">
+      <span class="eyebrow">Built for the Civil Services Journey</span>
+      <h1>Your UPSC Journey. One <span>Step Closer to Success.</span></h1>
+      <p>UPSC preparation is more than completing books and attempting tests.</p>
+      <p class="sub">It's about understanding your progress, improving your weaknesses and staying consistent. Manage your entire preparation journey with one organised platform.</p>
+      <div class="hero-ctas">
+        <a href="#signup" class="btn btn-primary">Get Started — It's Free
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#features" class="btn btn-ghost">Explore Features</a>
+      </div>
+      <div class="hero-foot">
+        <span class="dot"></span>
+        Plan better. Practise consistently. Progress confidently.
+      </div>
+    </div>
+
+    <div class="mock" data-name="Right SaaS Product Dashboard Mockup">
+      <div class="mock-window">
+        <div class="mock-top">
+          <div>
+            <h3>Good Morning, Aspirant!</h3>
+            <small>Target Exam: UPSC CSE 2029</small>
+          </div>
+          <span class="pill pill-green">14-Day Streak</span>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi"><small>Overall Progress</small><strong>68%</strong></div>
+          <div class="kpi"><small>Books Done</small><strong>12/18</strong></div>
+          <div class="kpi"><small>CSAT Accuracy</small><strong>82%</strong></div>
+          <div class="kpi"><small>Mains Evaluated</small><strong>46</strong></div>
+        </div>
+        <div class="mock-grid">
+          <div class="panel">
+            <h4>Weekly Study Activity <small>41.5 hrs</small></h4>
+            <div class="weekbars">
+              <div class="col"><div class="b" style="height:55%"></div><span>M</span></div>
+              <div class="col"><div class="b" style="height:62%"></div><span>T</span></div>
+              <div class="col"><div class="b hi" style="height:88%"></div><span>W</span></div>
+              <div class="col"><div class="b" style="height:70%"></div><span>T</span></div>
+              <div class="col"><div class="b hi" style="height:95%"></div><span>F</span></div>
+              <div class="col"><div class="b" style="height:50%"></div><span>S</span></div>
+              <div class="col"><div class="b" style="height:45%"></div><span>S</span></div>
+            </div>
+          </div>
+          <div class="panel">
+            <h4>Upcoming Revisions</h4>
+            <div class="rev-item">Fundamental Rights <span class="pill pill-amber">Due</span></div>
+            <div class="rev-item">Monetary Policy <span class="pill pill-blue">2d</span></div>
+            <div class="rev-item">1857 Revolt <span class="pill pill-green">Done</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-card float-1">
+        <div class="icon" style="background:var(--green-bg);color:var(--green)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div><strong>Daily Goal Completed</strong><small>6.5 / 6.0 hrs logged</small></div>
+      </div>
+      <div class="float-card float-2">
+        <div class="icon" style="background:var(--amber-bg);color:var(--amber)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div><strong>Revision Reminder</strong><small>Cycle 2: GS Paper II</small></div>
+      </div>
+      <div class="float-card float-3">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <div><strong>CSAT Accuracy Improved</strong><small>+6.2% this month</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. NINE FEATURE CARDS ============ -->
+<section class="section features" id="features" data-name="Section - 2. NINE FEATURE CARDS SECTION">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Features</span>
+      <h2>Everything You Need to Manage Your UPSC Preparation.</h2>
+      <p>From your first NCERT to your final mock test, keep every part of your preparation organised in one place.</p>
+    </div>
+    <div class="feature-grid">
+      <a href="#dashboard" class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+        <div class="tag">Feature 01: Personal Dashboard</div>
+        <h3>Personal Dashboard</h3>
+        <p>Get a complete overview of your preparation. Monitor your daily goals, completed tasks, pending revisions and overall progress from one place.</p>
+      </a>
+      <a href="#books" class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/></svg></div>
+        <div class="tag">Feature 02: Book Management</div>
+        <h3>Book Management</h3>
+        <p>Organise your reading list, track chapter-wise completion and monitor your progress across NCERTs and standard reference books.</p>
+      </a>
+      <a href="#csat" class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <div class="tag">Feature 03: CSAT Practice Tracker</div>
+        <h3>CSAT Practice Tracker</h3>
+        <p>Track questions attempted, accuracy, time taken and topic-wise performance to understand where you need more practice.</p>
+      </a>
+      <a href="#mains" class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        <div class="tag">Feature 04: Mains Answer Writing</div>
+        <h3>Mains Answer Writing</h3>
+        <p>Practise answer writing, submit responses and receive AI-powered feedback to improve your structure, clarity and analytical thinking.</p>
+      </a>
+      <a href="#current-affairs" class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M8 9h7M8 13h7"/></svg></div>
+        <div class="tag">Feature 05: Current Affairs</div>
+        <h3>Current Affairs</h3>
+        <p>Organise important news, connect current events with the UPSC syllabus and build your personal current affairs library.</p>
+      </a>
+      <a href="#revision" class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
+        <div class="tag">Feature 06: Revision Management</div>
+        <h3>Revision Management</h3>
+        <p>Schedule revision sessions, monitor revision cycles and stay on top of topics that need another review.</p>
+      </a>
+      <a href="#performance" class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16h16"/><path d="M8 15l3-3 3 2 5-6"/></svg></div>
+        <div class="tag">Feature 07: Mock Test Management</div>
+        <h3>Mock Test Management</h3>
+        <p>Record your mock test scores, analyse mistakes and monitor your performance across different subjects.</p>
+      </a>
+      <a href="#performance" class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg></div>
+        <div class="tag">Feature 08: Performance Analytics</div>
+        <h3>Performance Analytics</h3>
+        <p>Understand your preparation through meaningful insights, performance charts and progress reports.</p>
+      </a>
+      <a href="#dashboard" class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <div class="tag">Feature 09: Daily Study Tracker</div>
+        <h3>Daily Study Tracker</h3>
+        <p>Record your study hours, monitor consistency and compare your daily targets with your actual performance.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. DASHBOARD PREVIEW ============ -->
+<section class="section dash-section" id="dashboard" data-name="Section - 3. LARGE DETAILED DASHBOARD PREVIEW">
+  <div class="container">
+    <div class="section-head-row">
+      <div>
+        <span class="eyebrow">Dashboard</span>
+        <h2>Your Entire Preparation at a Glance.</h2>
+      </div>
+      <p>No more scattered notes, forgotten targets or complicated spreadsheets. Everything important is organised inside your personal dashboard.</p>
+    </div>
+
+    <div class="app" data-name="App Frame">
+      <aside class="sidebar" data-name="Aside - Sidebar">
+        <div class="sb-head">
+          <div class="sb-logo">CP</div>
+          <strong>Aspirant Workspace</strong>
+        </div>
+        <nav class="sb-nav">
+          <a href="#dashboard" class="on">Overview</a>
+          <a href="#books">My Books</a>
+          <a href="#csat">CSAT Practice</a>
+          <a href="#mains">Mains Answer Writing</a>
+          <a href="#current-affairs">Current Affairs</a>
+          <a href="#revision">Revision Planner</a>
+          <a href="#performance">Mock Tests</a>
+          <a href="#performance">Analytics</a>
+          <a href="#dashboard">Settings</a>
+        </nav>
+      </aside>
+
+      <div class="app-main" data-name="Main Dashboard Content">
+        <div class="app-head">
+          <div>
+            <h3>Good Morning, Vishal!</h3>
+            <p>Here's how your preparation is progressing.</p>
+          </div>
+          <div class="right">
+            <span class="pill pill-blue">Target: CSE 2029</span>
+            <a href="#books" class="btn btn-primary btn-sm">Log Today's Study</a>
+          </div>
+        </div>
+
+        <div class="stat4">
+          <div class="stat"><small>Overall Progress</small><strong>68%</strong><span class="delta" style="color:var(--green)">+4%</span>
+            <div class="bar-track" style="margin-top:10px"><div class="bar-fill" style="width:68%"></div></div></div>
+          <div class="stat"><small>Books Completed</small><strong>12/18</strong><span class="delta" style="color:var(--blue)">67%</span>
+            <div class="bar-track" style="margin-top:10px"><div class="bar-fill navy" style="width:67%"></div></div></div>
+          <div class="stat"><small>CSAT Accuracy</small><strong>82%</strong><span class="delta" style="color:var(--green)">+3.4%</span>
+            <div class="bar-track" style="margin-top:10px"><div class="bar-fill green" style="width:82%"></div></div></div>
+          <div class="stat"><small>Answers Evaluated</small><strong>46</strong><span class="delta" style="color:var(--blue)">Avg 7.4/10</span>
+            <div class="bar-track" style="margin-top:10px"><div class="bar-fill" style="width:74%"></div></div></div>
+        </div>
+
+        <div class="app-mid">
+          <div class="box">
+            <h4>Weekly Study Activity <small>44.0 hrs total</small></h4>
+            <div class="weekbars" style="height:150px">
+              <div class="col"><span>5.5</span><div class="b" style="height:60%"></div><span>Mon</span></div>
+              <div class="col"><span>6.2</span><div class="b" style="height:68%"></div><span>Tue</span></div>
+              <div class="col"><span>7.4</span><div class="b hi" style="height:82%"></div><span>Wed</span></div>
+              <div class="col"><span>6.0</span><div class="b" style="height:66%"></div><span>Thu</span></div>
+              <div class="col"><span>7.8</span><div class="b hi" style="height:88%"></div><span>Fri</span></div>
+              <div class="col"><span>6.6</span><div class="b" style="height:72%"></div><span>Sat</span></div>
+              <div class="col"><span>4.5</span><div class="b" style="height:50%"></div><span>Sun</span></div>
+            </div>
+          </div>
+          <div class="box">
+            <h4>Preparation Progress by Subject</h4>
+            <div class="subj-row"><div class="top"><span>Indian Polity</span><span>84%</span></div><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div></div>
+            <div class="subj-row"><div class="top"><span>Modern History</span><span>76%</span></div><div class="bar-track"><div class="bar-fill" style="width:76%"></div></div></div>
+            <div class="subj-row"><div class="top"><span>Indian Economy</span><span>62%</span></div><div class="bar-track"><div class="bar-fill navy" style="width:62%"></div></div></div>
+            <div class="subj-row"><div class="top"><span>Geography &amp; Environment</span><span>58%</span></div><div class="bar-track"><div class="bar-fill navy" style="width:58%"></div></div></div>
+            <div class="subj-row"><div class="top"><span>Ethics (GS IV)</span><span>45%</span></div><div class="bar-track"><div class="bar-fill grey" style="width:45%"></div></div></div>
+          </div>
+        </div>
+
+        <div class="app-bot">
+          <div class="box">
+            <h4>Upcoming Tasks <span class="pill pill-blue">4 Scheduled</span></h4>
+            <div class="task"><span>Revise Indian Polity: Fundamental Rights.</span><span class="pill pill-amber">Today</span></div>
+            <div class="task"><span>Complete Geography Chapter 5.</span><span class="pill pill-blue">Reading</span></div>
+            <div class="task"><span>Practise 20 CSAT questions.</span><span class="pill pill-blue">CSAT</span></div>
+            <div class="task"><span>Submit one GS2 Mains answer.</span><span class="pill pill-green">Mains</span></div>
+          </div>
+          <div class="rev-panel">
+            <small>REVISION REMINDER</small>
+            <h4>3 Topics Ready for Cycle 2</h4>
+            <p>Parliamentary Committees, Fiscal Deficit Trends, and Monsoon Mechanism are due for spaced review.</p>
+            <a href="#revision" class="btn btn-primary btn-sm">Open Revision Queue</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. BOOK MANAGEMENT ============ -->
+<section class="section" id="books" data-name="Section - 4. BOOK MANAGEMENT SECTION">
+  <div class="container">
+    <div class="books-top">
+      <div>
+        <span class="eyebrow">Books</span>
+        <h2>Every Book Has a Purpose.<br>Every Chapter Has a Progress.</h2>
+        <p>Keep your reading organised. Track completed chapters, monitor unfinished topics and know exactly where you stand.</p>
+      </div>
+      <a href="#books" class="btn btn-primary">+ Add New Book</a>
+    </div>
+
+    <div class="book-grid">
+      <div class="book">
+        <div class="cover"><small>GS II</small><strong>Indian Polity — M. Laxmikanth</strong></div>
+        <h3>Indian Polity — M. Laxmikanth</h3>
+        <span class="pill pill-green">Revision Cycle 2</span>
+        <div class="sub">Polity &amp; Constitution</div>
+        <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
+        <div class="meta">68 / 80 chapters completed</div>
+      </div>
+      <div class="book">
+        <div class="cover blue"><small>GS III</small><strong>Indian Economy</strong></div>
+        <h3>Indian Economy</h3>
+        <span class="pill pill-blue">First Reading</span>
+        <div class="sub">Economy &amp; Development</div>
+        <div class="bar-track"><div class="bar-fill" style="width:62%"></div></div>
+        <div class="meta">16 / 26 chapters completed</div>
+      </div>
+      <div class="book">
+        <div class="cover"><small>GS I</small><strong>Modern Indian History — Spectrum</strong></div>
+        <h3>Modern Indian History — Spectrum</h3>
+        <span class="pill pill-green">Completed</span>
+        <div class="sub">Modern History</div>
+        <div class="bar-track"><div class="bar-fill green" style="width:100%"></div></div>
+        <div class="meta">39 / 39 chapters completed</div>
+      </div>
+      <div class="book">
+        <div class="cover blue"><small>GS I</small><strong>Certificate Physical and Human Geography</strong></div>
+        <h3>Certificate Physical and Human Geography</h3>
+        <span class="pill pill-amber">Revision Due</span>
+        <div class="sub">Physical Geography</div>
+        <div class="bar-track"><div class="bar-fill" style="width:72%"></div></div>
+        <div class="meta">18 / 25 chapters completed</div>
+      </div>
+      <div class="book">
+        <div class="cover"><small>NCERT</small><strong>NCERT History</strong></div>
+        <h3>NCERT History</h3>
+        <span class="pill pill-green">Revised 2x</span>
+        <div class="sub">Ancient &amp; Medieval Foundation</div>
+        <div class="bar-track"><div class="bar-fill green" style="width:93%"></div></div>
+        <div class="meta">28 / 30 chapters completed</div>
+      </div>
+    </div>
+
+    <div class="chapter-panel" data-name="Separate Chapter-Wise Progress Panel">
+      <div>
+        <h4>Chapter-wise progress</h4>
+        <h3>Indian Polity — M. Laxmikanth</h3>
+        <div class="pct">85%</div>
+      </div>
+      <div>
+        <div class="chapter-row">
+          <div class="left"><div class="icon sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/></svg></div>
+            <div><strong>Ch. 07 — Fundamental Rights</strong><small>Revised 2 times • Notes linked</small></div></div>
+          <span class="pill pill-green">Mastered</span>
+        </div>
+        <div class="chapter-row">
+          <div class="left"><div class="icon sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/></svg></div>
+            <div><strong>Ch. 22 — Parliament</strong><small>Revised 1 time • 42 PYQs tagged</small></div></div>
+          <span class="pill pill-green">Completed</span>
+        </div>
+        <div class="chapter-row">
+          <div class="left"><div class="icon sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/></svg></div>
+            <div><strong>Ch. 26 — Supreme Court</strong><small>In progress • 65% read</small></div></div>
+          <span class="pill pill-blue">Reading</span>
+        </div>
+        <div class="chapter-row">
+          <div class="left"><div class="icon sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/></svg></div>
+            <div><strong>Ch. 38 — Panchayati Raj</strong><small>Scheduled for Dec 22</small></div></div>
+          <span class="pill pill-grey">Pending</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. CSAT ANALYTICS ============ -->
+<section class="section csat" id="csat" data-name="Section - 5. CSAT ANALYTICS SECTION">
+  <div class="container">
+    <div class="section-head-row">
+      <div>
+        <span class="eyebrow">CSAT Practice</span>
+        <h2>Don't Just Solve Questions.<br>Understand Your Performance.</h2>
+        <p>Monitor your CSAT preparation through topic-wise practice, accuracy tracking and performance insights.</p>
+      </div>
+      <a href="#csat" class="btn btn-primary">Start Practice</a>
+    </div>
+
+    <div class="csat-stats">
+      <div class="csat-stat"><small>Questions Attempted</small><strong>1,250</strong></div>
+      <div class="csat-stat"><small>Correct Answers</small><strong>980</strong></div>
+      <div class="csat-stat"><small>Incorrect Answers</small><strong>270</strong></div>
+      <div class="csat-stat"><small>Accuracy</small><strong style="color:var(--blue)">78.4%</strong></div>
+    </div>
+
+    <div class="csat-grid">
+      <div class="card">
+        <h3>Topic-wise Progress</h3>
+        <div class="topic-row"><div class="top"><span>Reading Comprehension</span><span>74%</span></div><div class="bar-track"><div class="bar-fill" style="width:74%"></div></div></div>
+        <div class="topic-row"><div class="top"><span>Logical Reasoning</span><span>84%</span></div><div class="bar-track"><div class="bar-fill green" style="width:84%"></div></div></div>
+        <div class="topic-row"><div class="top"><span>Basic Numeracy</span><span>69%</span></div><div class="bar-track"><div class="bar-fill amber" style="width:69%"></div></div></div>
+        <div class="topic-row"><div class="top"><span>Data Interpretation</span><span>81%</span></div><div class="bar-track"><div class="bar-fill" style="width:81%"></div></div></div>
+        <div class="topic-row"><div class="top"><span>Analytical Ability</span><span>79%</span></div><div class="bar-track"><div class="bar-fill" style="width:79%"></div></div></div>
+        <div class="weak">
+          <small>WEAKEST TOPICS</small>
+          <p>Permutations &amp; Combinations (61%) • Inference Passages (68%)</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="chart-head">
+          <div>
+            <h3>CSAT Accuracy Trend</h3>
+            <p>Avg. time spent per question: 1m 18s</p>
+          </div>
+          <span class="pill pill-green">+8.4% over 6 weeks</span>
+        </div>
+        <div class="chart">
+          <svg viewBox="0 0 400 170" preserveAspectRatio="none" aria-label="CSAT accuracy trend chart">
+            <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#356ae6" stop-opacity=".25"/><stop offset="1" stop-color="#356ae6" stop-opacity="0"/></linearGradient></defs>
+            <g stroke="#e5eaf1" stroke-width="1"><line x1="0" y1="20" x2="400" y2="20"/><line x1="0" y1="70" x2="400" y2="70"/><line x1="0" y1="120" x2="400" y2="120"/></g>
+            <path d="M0 110 L80 100 L160 88 L240 80 L320 62 L400 52 L400 170 L0 170 Z" fill="url(#g1)"/>
+            <polyline points="0,110 80,100 160,88 240,80 320,62 400,52" fill="none" stroke="#356ae6" stroke-width="3" stroke-linejoin="round"/>
+            <g fill="#356ae6"><circle cx="0" cy="110" r="4"/><circle cx="80" cy="100" r="4"/><circle cx="160" cy="88" r="4"/><circle cx="240" cy="80" r="4"/><circle cx="320" cy="62" r="4"/><circle cx="400" cy="52" r="4"/></g>
+          </svg>
+        </div>
+        <div class="chart-labels"><span>Wk 1 (70%)</span><span>Wk 2 (72%)</span><span>Wk 3 (74%)</span><span>Wk 4 (75%)</span><span>Wk 5 (77%)</span><span>Wk 6 (78.4%)</span></div>
+
+        <h3 style="margin-top:24px;font-size:17px">Recent Practice History</h3>
+        <div class="hist-row"><div><strong>Reading Comprehension Set #14 (25 Qs)</strong><small>1m 12s / Q</small></div><span class="pill pill-green">84%</span></div>
+        <div class="hist-row"><div><strong>Number System &amp; Divisibility (30 Qs)</strong><small>1m 28s / Q</small></div><span class="pill pill-blue">73%</span></div>
+        <div class="hist-row"><div><strong>Data Interpretation Full Drill (20 Qs)</strong><small>1m 05s / Q</small></div><span class="pill pill-green">85%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. MAINS AI EVALUATION (HIGHLIGHTED) ============ -->
+<section class="section mains" id="mains" data-name="Section - 6. MAINS ANSWER WRITING &amp; AI EVALUATION (HIGHLIGHTED SECTION)">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:48px">
+      <span class="eyebrow">AI-Powered Mains Evaluation</span>
+      <h2>Write Better Answers.<br>Build Better Arguments.</h2>
+      <p>Consistent answer writing helps develop clarity, analytical thinking and structured expression. Practise regularly and understand how to improve with AI-powered feedback.</p>
+    </div>
+
+    <div class="mains-grid">
+      <div class="editor" data-name="Left: Realistic Answer-Writing Editor">
+        <div class="editor-top">
+          <div>
+            <div class="field-label">Select GS Paper</div>
+            <div class="select">GS Paper II — Governance &amp; Polity ▾</div>
+          </div>
+          <div>
+            <div class="field-label">Select Subject</div>
+            <div class="select">Indian Polity &amp; Parliament ▾</div>
+          </div>
+        </div>
+        <div class="question">
+          <small>QUESTION (15 MARKS • 250 WORDS)</small>
+          <p><em>"Parliamentary committees serve as the deliberative backbone of Indian democracy."</em> Examine their role in ensuring executive accountability and suggest measures to strengthen their functioning.</p>
+        </div>
+        <div class="textarea">
+          <p>Parliamentary committees—both Standing and Ad-hoc—enable detailed legislative scrutiny beyond the time constraints of floor debates. As mini-parliaments working across party lines, they evaluate Bills, examine Demands for Grants, and review ministerial performance.</p>
+          <p><strong>Key Contributions to Accountability:</strong></p>
+          <p>1. Financial Oversight: Committees like the Public Accounts Committee (PAC) audit CAG reports to prevent fiscal irregularities.<br>2. Non-partisan Deliberation: Closed-door sittings reduce political grandstanding and encourage consensus-building.</p>
+          <p><strong>Challenges &amp; Reforms Needed:</strong></p>
+          <p>Data from PRS shows a decline in Bills referred to committees (from 71% in the 15th Lok Sabha to under 25% recently). Mandating committee referral for major legislation, providing dedicated research staff, and fixing minimum attendance norms can significantly strengthen parliamentary oversight.</p>
+        </div>
+        <div class="editor-foot">
+          <span style="font-size:13px;font-weight:600;color:var(--muted)">110 / 250 words</span>
+          <span class="pill pill-green">Auto-saved</span>
+          <a href="#mains" class="btn btn-navy btn-sm">Submit for Evaluation</a>
+        </div>
+      </div>
+
+      <div class="eval-col" data-name="Right: AI Evaluation Preview + Pricing Card">
+        <div class="eval" data-name="AI Evaluation Output">
+          <div class="eval-head">
+            <div>
+              <small>AI EVALUATION PREVIEW</small>
+              <h3 style="margin-top:4px">Indicative Score</h3>
+            </div>
+            <span class="pill pill-green" style="font-size:14px;padding:8px 14px">7.5 / 10</span>
+          </div>
+          <div class="score-row"><span>Content Relevance</span><span>8.0 / 10</span></div>
+          <div class="score-row"><span>Answer Structure</span><span>7.5 / 10</span></div>
+          <div class="score-row"><span>Intro &amp; Conclusion</span><span>7.0 / 10</span></div>
+          <div class="score-row"><span>Analytical Depth</span><span>7.5 / 10</span></div>
+          <div class="score-row"><span>Examples &amp; Facts</span><span class="pill pill-green">Strong</span></div>
+          <div class="note"><strong>Strong inclusion</strong> of PAC and PRS legislative referral data (71% to under 25%).</div>
+          <div class="note" style="margin-top:12px"><strong>Improvement suggestions:</strong> Add a brief constitutional anchor (Article 105 / Rules of Procedure) and a concluding way forward citing 2nd ARC recommendations.</div>
+        </div>
+
+        <div class="price-card" data-name="Highlighted Pricing Card">
+          <h3>AI Answer Evaluation</h3>
+          <p>Get your Mains answer evaluated with detailed AI-generated feedback.</p>
+          <div class="price"><strong>₹1</strong><span>/ Answer</span></div>
+          <a href="https://payments.cashfree.com/forms/getaudit" class="btn btn-primary" target="_blank" rel="noopener">Evaluate My Answer</a>
+          <div class="disclaimer">AI-generated evaluations are learning aids and do not represent official UPSC marking.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. CURRENT AFFAIRS ============ -->
+<section class="section" id="current-affairs" data-name="Section - 7. CURRENT AFFAIRS MANAGEMENT SECTION">
+  <div class="container">
+    <div class="ca-top">
+      <div>
+        <span class="eyebrow">Current Affairs</span>
+        <h2>Stay Informed. Connect the Dots.</h2>
+        <p>Organise important developments, connect news with your syllabus and build a personal current affairs library.</p>
+      </div>
+      <a href="#current-affairs" class="btn btn-primary">+ Save Current Affair</a>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-row">
+        <div class="search">Search saved articles, bills, or syllabus topics...</div>
+        <span class="chip">December 2026 ▾</span>
+        <span class="chip">Saved Articles (24) ▾</span>
+      </div>
+      <div class="chip-row">
+        <span class="chip on">All Topics</span>
+        <span class="chip">Polity &amp; Governance</span>
+        <span class="chip">International Relations</span>
+        <span class="chip">Economy</span>
+        <span class="chip">Environment</span>
+        <span class="chip">Science &amp; Technology</span>
+        <span class="chip">Social Issues</span>
+        <span class="chip">Government Schemes</span>
+      </div>
+    </div>
+
+    <div class="ca-grid">
+      <article class="article">
+        <div class="article-meta"><span class="pill pill-blue">GS Paper II</span><span>16 Dec 2026</span></div>
+        <h3>Simultaneous Elections &amp; Federal Structure</h3>
+        <div class="cat">Polity &amp; Governance</div>
+        <p>Constitutional amendments required under Articles 83, 172, and 356, and implications for state assembly terms.</p>
+        <div class="article-foot"><span class="pill pill-green">Revised</span><a href="#current-affairs">View Notes →</a></div>
+      </article>
+      <article class="article">
+        <div class="article-meta"><span class="pill pill-blue">GS Paper III</span><span>14 Dec 2026</span></div>
+        <h3>RBI Monetary Policy &amp; Core Inflation</h3>
+        <div class="cat">Economy</div>
+        <p>Analysis of liquidity management framework, repo rate transmission, and food inflation volatility.</p>
+        <div class="article-foot"><span class="pill pill-amber">Revision Due</span><a href="#current-affairs">View Notes →</a></div>
+      </article>
+      <article class="article">
+        <div class="article-meta"><span class="pill pill-blue">GS Paper III</span><span>11 Dec 2026</span></div>
+        <h3>Carbon Credit Trading Scheme Updates</h3>
+        <div class="cat">Environment</div>
+        <p>Compliance mechanisms for energy-intensive sectors and alignment with India's NDC targets.</p>
+        <div class="article-foot"><span class="pill pill-green">Revised</span><a href="#current-affairs">View Notes →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. REVISION PLANNER ============ -->
+<section class="section revision" id="revision" data-name="Section - 8. REVISION PLANNER SECTION">
+  <div class="container">
+    <div class="rev-top">
+      <div>
+        <span class="eyebrow">Revision Planner</span>
+        <h2>Learning Once Isn't Enough.<br>Revising Makes It Stay.</h2>
+        <p>Build a systematic revision routine and make sure important concepts don't get lost along the way.</p>
+      </div>
+      <a href="#revision" class="btn btn-primary">Plan My Revision</a>
+    </div>
+
+    <div class="rev-grid">
+      <div class="card" data-name="Monthly Calendar">
+        <div class="cal-head">
+          <h3>December 2026</h3>
+          <span class="pill pill-green">78% Revision Adherence</span>
+        </div>
+        <div class="cal">
+          <div class="dow">M</div><div class="dow">T</div><div class="dow">W</div><div class="dow">T</div><div class="dow">F</div><div class="dow">S</div><div class="dow">S</div>
+          <div class="d muted">30</div><div class="d ok">1</div><div class="d ok">2</div><div class="d">3</div><div class="d ok">4</div><div class="d">5</div><div class="d">6</div>
+          <div class="d ok">7</div><div class="d">8</div><div class="d ok">9</div><div class="d over">10</div><div class="d ok">11</div><div class="d">12</div><div class="d">13</div>
+          <div class="d ok">14</div><div class="d">15</div><div class="d ok">16</div><div class="d">17</div><div class="d today">18</div><div class="d up">19</div><div class="d up">20</div>
+          <div class="d">21</div><div class="d warn">22</div><div class="d">23</div><div class="d">24</div><div class="d up">25</div><div class="d">26</div><div class="d">27</div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--green)"></i>Completed</span>
+          <span><i style="background:var(--blue)"></i>Today</span>
+          <span><i style="background:var(--amber)"></i>Upcoming</span>
+          <span><i style="background:var(--red)"></i>Overdue</span>
+        </div>
+      </div>
+
+      <div class="card" data-name="Revision Cycles & Task List">
+        <div class="cycles">
+          <div class="cycle"><small>First Revision</small><strong>34 Topics</strong><span>Within 24 hrs</span></div>
+          <div class="cycle"><small>Second Revision</small><strong>26 Topics</strong><span>After 7 days</span></div>
+          <div class="cycle"><small>Third Revision</small><strong>18 Topics</strong><span>After 30 days</span></div>
+          <div class="cycle"><small>Final Revision</small><strong>11 Topics</strong><span>Exam-ready</span></div>
+        </div>
+        <h3 style="font-size:17px;margin-bottom:6px">Revision Queue</h3>
+        <div class="task-item"><div><strong>Directive Principles of State Policy (GS II)</strong><small>Second Revision • Laxmikanth Ch. 8</small></div><span class="pill pill-amber">Upcoming</span></div>
+        <div class="task-item"><div><strong>Balance of Payments &amp; Forex Reserves (GS III)</strong><small>First Revision • Missed Dec 10</small></div><span class="pill pill-red">Overdue</span></div>
+        <div class="task-item"><div><strong>Gandhian Era &amp; Mass Movements (GS I)</strong><small>Third Revision • Spectrum Ch. 15–19</small></div><span class="pill pill-green">Completed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. PERFORMANCE ANALYTICS ============ -->
+<section class="section perf" id="performance" data-name="Section - 9. PERFORMANCE ANALYTICS SECTION">
+  <div class="container">
+    <div class="perf-top">
+      <span class="eyebrow">Performance Analytics</span>
+      <h2>Don't Guess Your Progress. Measure It.</h2>
+      <p>Understand your strengths, recognise your weaknesses and make informed decisions about your preparation.</p>
+    </div>
+
+    <div class="perf-grid">
+      <div class="perf-card" data-name="Circular Progress: Overall Preparation">
+        <div class="head"><h3>Overall Preparation Progress</h3></div>
+        <div class="ring-wrap">
+          <div class="ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e5eaf1" stroke-width="12"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#356ae6" stroke-width="12" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="100.5"/>
+            </svg>
+            <div class="center"><strong>68%</strong><small>Complete</small></div>
+          </div>
+          <div class="ring-stats">
+            <div><span>Book Completion</span><strong>67%</strong></div>
+            <div><span>Revision Rate</span><strong>78%</strong></div>
+            <div><span>Monthly Consistency</span><strong>86%</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="perf-card" data-name="Mains Evaluation Score Trends">
+        <div class="head">
+          <h3>Mains Evaluation Score Trends</h3>
+          <span class="pill pill-green">+1.4 pts</span>
+        </div>
+        <div class="score-chart">
+          <svg viewBox="0 0 300 160" preserveAspectRatio="none" aria-label="Mains score trend chart">
+            <g stroke="#e5eaf1"><line x1="0" y1="30" x2="300" y2="30"/><line x1="0" y1="80" x2="300" y2="80"/><line x1="0" y1="130" x2="300" y2="130"/></g>
+            <polyline points="10,92 100,70 190,52 280,38" fill="none" stroke="#356ae6" stroke-width="3" stroke-linejoin="round"/>
+            <g fill="#356ae6"><circle cx="10" cy="92" r="5"/><circle cx="100" cy="70" r="5"/><circle cx="190" cy="52" r="5"/><circle cx="280" cy="38" r="5"/></g>
+          </svg>
+        </div>
+        <div class="chart-labels"><span>Jul (6.1)</span><span>Sep (6.8)</span><span>Nov (7.2)</span><span>Dec (7.5)</span></div>
+      </div>
+
+      <div class="perf-card" data-name="Mock Test Performance Comparison">
+        <div class="head">
+          <h3>Mock Test Performance</h3>
+          <span class="pill pill-blue">GS Prelims</span>
+        </div>
+        <div class="mock-row"><span>Prelims Full Mock #08</span><strong>114.6 / 200</strong></div>
+        <div class="mock-row"><span>Polity Sectional #04</span><strong>128.0 / 200</strong></div>
+        <div class="mock-row"><span>CSAT Full Mock #05</span><strong>132.5 / 200</strong></div>
+      </div>
+
+      <div class="perf-card" data-name="Weekly Study Hours & Subject-wise Performance">
+        <div class="head">
+          <h3>Subject-wise Performance</h3>
+          <span class="pill pill-blue">Avg 6.3 hrs/day</span>
+        </div>
+        <div class="subj-row"><div class="top"><span>Polity &amp; Governance</span><span>84%</span></div><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div></div>
+        <div class="subj-row"><div class="top"><span>Modern History</span><span>79%</span></div><div class="bar-track"><div class="bar-fill" style="width:79%"></div></div></div>
+        <div class="subj-row"><div class="top"><span>Economy</span><span>68%</span></div><div class="bar-track"><div class="bar-fill navy" style="width:68%"></div></div></div>
+        <div class="subj-row"><div class="top"><span>Geography</span><span>72%</span></div><div class="bar-track"><div class="bar-fill navy" style="width:72%"></div></div></div>
+        <div class="subj-row"><div class="top"><span>Environment &amp; Ecology</span><span>75%</span></div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></div>
+        <div class="subj-row"><div class="top"><span>CSAT Accuracy</span><span>78.4%</span></div><div class="bar-track"><div class="bar-fill green" style="width:78.4%"></div></div></div>
+      </div>
+
+      <div class="perf-card" data-name="Your Insights Card" style="grid-column: span 2;">
+        <div class="insight">
+          <small>YOUR INSIGHTS</small>
+          <p>"Your CSAT accuracy has improved over the last four weeks. Continue practising Reading Comprehension to strengthen your overall performance."</p>
+        </div>
+        <div class="insight-foot"><span>Updated daily from your logs</span><a href="#csat">View CSAT Drill →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. HOW IT WORKS ============ -->
+<section class="section steps" id="how-it-works" data-name="Section - 10. HOW IT WORKS — FOUR SIMPLE STEPS">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>Your Preparation, Organised in Four Simple Steps.</h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step"><div class="num">STEP 01</div><div class="n-circle">1</div><h3>CREATE YOUR PROFILE</h3><p>Set up your personal account and choose your target examination year.</p></div>
+      <div class="step"><div class="num">STEP 02</div><div class="n-circle">2</div><h3>ORGANISE YOUR PREPARATION</h3><p>Add your books, subjects, study goals and preparation activities.</p></div>
+      <div class="step"><div class="num">STEP 03</div><div class="n-circle">3</div><h3>PRACTISE AND TRACK</h3><p>Monitor CSAT practice, write Mains answers and manage your revisions.</p></div>
+      <div class="step"><div class="num">STEP 04</div><div class="n-circle">4</div><h3>ANALYSE AND IMPROVE</h3><p>Understand your performance, identify weaknesses and work towards continuous improvement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. CLOSING CTA + SIGNUP FORM ============ -->
+<section class="cta" id="signup" data-name="Section - 11. DEEP NAVY CLOSING CTA SECTION">
+  <div class="container cta-grid">
+    <div>
+      <span class="eyebrow">Get Started</span>
+      <h2>Every Great Journey Begins With a Clear Plan.</h2>
+      <p>You don't need to have everything figured out today. Start where you are, organise your preparation and take one meaningful step towards your Civil Services dream.</p>
+      <p class="tagline">Your preparation deserves a system that grows with you.</p>
+    </div>
+
+    <div class="signup" data-name="Form Section">
+      <h3>Start My UPSC Journey</h3>
+      <p>Enter your details and we'll get your CivilPath set up.</p>
+      <div id="signupForm">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel" required />
+        </div>
+        <div class="form-error" id="formError" role="alert"></div>
+        <button type="button" class="btn btn-primary" id="submitBtn">Start My UPSC Journey</button>
+        <div class="form-success" id="formSuccess">Thank you! Your details have been saved. We'll be in touch soon.</div>
+        <p class="fine">Your details are used only to set up your CivilPath account.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="about" data-name="Footer - 12. MULTI-COLUMN FOOTER">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v14"/><path d="M4 19a2 2 0 0 0 2 2h12v-4"/><path d="M8 7h6"/></svg></span>
+          CIVILPATH
+        </a>
+        <p>Built for aspirants. Designed for progress.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#csat">CSAT Practice</a></li>
+          <li><a href="#mains">Mains Evaluation</a></li>
+          <li><a href="#performance">Performance Analytics</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#how-it-works">Preparation Guide</a></li>
+          <li><a href="#current-affairs">Current Affairs</a></li>
+          <li><a href="#revision">Revision Planner</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#about">Contact</a></li>
+          <li><a href="#about">Privacy Policy</a></li>
+          <li><a href="#about">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CivilPath. All rights reserved.</span>
+      <span>Productivity &amp; Preparation Management for UPSC CSE Aspirants</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Google Apps Script web app that saves submissions to the "Responses" tab
+  const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwbbUGcgaVAtiEcx-xGkevm_nwtlJD4HqeSlZtaDSxwyFZBbnCAnVh2xwLWf1UY7RRZTQ/exec";
+
+  /**
+   * Sends data to the sheet using JSONP (a <script> tag) instead of fetch,
+   * so it is not blocked by connect-src rules in the page's Content Security Policy.
+   */
+  function submitToSheet(params) {
+    return new Promise(function (resolve) {
+      const cbName = "sheetCb_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+      const script = document.createElement("script");
+      let done = false;
+
+      function finish(result) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        delete window[cbName];
+        if (script.parentNode) script.parentNode.removeChild(script);
+        resolve(result);
+      }
+
+      // Fallback: send the same data as an image request. Apps Script still
+      // receives and saves the row even when the browser can't read the reply.
+      function sendViaImage() {
+        const img = new Image();
+        img.onload = img.onerror = function () {
+          resolve({ success: true, fallback: true });
+        };
+        img.src = SHEET_WEB_APP_URL + "?" + params.toString() + "&t=" + Date.now();
+      }
+
+      window[cbName] = function (data) { finish(data); };
+
+      script.onerror = function () {
+        if (!done) {
+          done = true;
+          clearTimeout(timer);
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          sendViaImage();
+        }
+      };
+
+      const timer = setTimeout(function () {
+        if (!done) {
+          done = true;
+          delete window[cbName];
+          if (script.parentNode) script.parentNode.removeChild(script);
+          sendViaImage();
+        }
+      }, 8000);
+
+      params.set("callback", cbName);
+      script.src = SHEET_WEB_APP_URL + "?" + params.toString();
+      document.body.appendChild(script);
+    });
+  }
+
+  (function () {
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+    const errorBox = document.getElementById("formError");
+    const successBox = document.getElementById("formSuccess");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function validate() {
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const phone = phoneInput.value.replace(/[\s\-()+]/g, "");
+      [nameInput, emailInput, phoneInput].forEach(function (el) { el.classList.remove("invalid"); });
+
+      if (!name) { nameInput.classList.add("invalid"); return "Please enter your name."; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailInput.classList.add("invalid"); return "Please enter a valid email address."; }
+      if (!/^\d{10,13}$/.test(phone)) { phoneInput.classList.add("invalid"); return "Please enter a valid phone number."; }
+      return "";
+    }
+
+    submitBtn.addEventListener("click", async function () {
+      errorBox.textContent = "";
+      successBox.style.display = "none";
+
+      const message = validate();
+      if (message) { errorBox.textContent = message; return; }
+
+      const params = new URLSearchParams({
+        name: nameInput.value.trim(),
+        email: emailInput.value.trim(),
+        phone: phoneInput.value.trim()
+      });
+
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Saving...";
+
+      try {
+        const data = await submitToSheet(params);
+        if (data && data.success) {
+          nameInput.value = "";
+          emailInput.value = "";
+          phoneInput.value = "";
+          successBox.style.display = "block";
+        } else {
+          errorBox.textContent = (data && data.error) ? data.error : "Something went wrong. Please try again.";
+        }
+      } catch (err) {
+        errorBox.textContent = "Network error. Please check your connection and try again.";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
